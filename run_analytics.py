@@ -697,21 +697,25 @@ def resolve_hyak_batch_names(hyak_batch_names):
 
 ##################TESTING##################
 def main():
-    batch_names = ['batch_bret_30+_37950464_20260731']
-    
-    resolved_batches = resolve_hyak_batch_names(batch_names)
-    batch_kwargs = {f'batch_name{i+1 if i > 0 else ""}': name for i, name in enumerate(resolved_batches)}
 
-    analytics_list_res, _ = analytics_list()
-    for analytic_here in analytics_list_res:
-        try:
-            if analytic_here not in globals():
-                raise AttributeError(f"Function '{analytic_here}' not found in global scope.")
-            analytic_func = globals()[analytic_here]
-        except AttributeError as e:
-            print(f"Error: {e}. Skipping...")
-            continue
-        run_all_except2(analytic=analytic_func, include=True, coresub=16, **batch_kwargs)
+    batch_names = 'batch_results_20260922085209'
+    run_batch_all_analytics(batch_names)
+
+    # batch_names = ['batch_bret_30+_37950464_20260731']
+    
+    # resolved_batches = resolve_hyak_batch_names(batch_names)
+    # batch_kwargs = {f'batch_name{i+1 if i > 0 else ""}': name for i, name in enumerate(resolved_batches)}
+
+    # analytics_list_res, _ = analytics_list()
+    # for analytic_here in analytics_list_res:
+    #     try:
+    #         if analytic_here not in globals():
+    #             raise AttributeError(f"Function '{analytic_here}' not found in global scope.")
+    #         analytic_func = globals()[analytic_here]
+    #     except AttributeError as e:
+    #         print(f"Error: {e}. Skipping...")
+    #         continue
+    #     run_all_except2(analytic=analytic_func, include=True, coresub=16, **batch_kwargs)
     # # analytics_list_res, _ = analytics_list()
     # # for analytic_here in analytics_list_res:
     # #     try:
